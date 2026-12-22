@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrêts concassage</title>
+<meta name="claude:search" content="Application mobile de saisie des arrêts de concassage par poste. L'opérateur choisit l'usine et le poste, saisit chaque arrêt avec heure de début, heure de fin, durée calculée, cause principale et travaux en parallèle, puis envoie le récapitulatif du poste en texte sur WhatsApp. Interface sobre aux tons pétrole et or, pensée pour le téléphone, avec historique des postes.">
+<meta name="theme-color" content="#0f3d3e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f4,#0b1617);--card:light-dark(#fff,#132325);--ink:light-dark(#122022,#e7eeed);--mute:light-dark(#5d6c6d,#93a6a6);--line:light-dark(#dde4e3,#23393b);--pet:#0f3d3e;--pet2:#16585a;--gold:#c9a227;--goldk:light-dark(#8a6d0f,#e2c25a);--red:light-dark(#b3261e,#ff8a80);--wa:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+button,input,textarea,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:48px;padding:0 18px;font-weight:600}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--pet);color:#fff;padding:18px 18px 22px;box-shadow:0 2px 12px #0003}
+.top{display:flex;align-items:center;gap:12px;max-width:640px;margin:auto}
+.logo{width:40px;height:40px;border-radius:10px;background:var(--gold);display:grid;place-items:center;flex:none}
+.top h1{font-size:26px;flex:1}
+.top small{display:block;font:500 13px Barlow,sans-serif;opacity:.75;letter-spacing:0}
+.ib{background:#ffffff1c;color:#fff;min-height:44px;width:44px;padding:0;display:grid;place-items:center}
+.lock{max-width:640px;margin:14px auto 0;display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:#ffffff17;border:1px solid #ffffff30;border-radius:999px;padding:6px 12px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:6px}
+.pill.g{background:var(--gold);color:#1b1500;border-color:var(--gold)}
+</style>
+<header>
+  <div class="top">
+    <div class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b1500" stroke-width="2.2" stroke-linejoin="round"><path d="M3 20h18M5 20l3-9 4 4 3-8 4 13"/></svg></div>
+    <h1>Arrêts concassage<small id="sub">Saisie par poste</small></h1>
+    <button class="ib" id="bHist" aria-label="Historique des postes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
+    <button class="ib" id="bSet" aria-label="Réglages"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </div>
+  <div class="lock hidden" id="lock"></div>
+</header>
+
+<style>
+main{max-width:640px;margin:auto;padding:18px 16px 120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+.card h2{font-size:24px;margin-bottom:4px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input,textarea{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;min-height:50px}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--pet2);outline:none;box-shadow:0 0 0 3px #16585a33}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.chip{background:var(--bg);border:1.5px solid var(--line);color:var(--ink);min-height:56px;font-size:17px}
+.chip[aria-pressed=true]{background:var(--pet);border-color:var(--pet);color:#fff;box-shadow:inset 0 -4px 0 var(--gold)}
+.chips.p3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.prim{background:var(--pet);color:#fff;width:100%;min-height:56px;font-size:18px;margin-top:18px}
+.prim:disabled{opacity:.45}
+.gold{background:var(--gold);color:#1b1500}
+.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.row2 label{margin-top:0}
+.dur{display:flex;align-items:baseline;gap:10px;margin-top:14px;padding:12px 14px;border-radius:12px;background:light-dark(#f7f1dc,#2a2510)}
+.dur b{font:700 30px "Barlow Condensed",sans-serif;color:var(--goldk)}
+.dur span{color:var(--mute);font-size:14px}
+.err{color:var(--red);font-size:14px;margin-top:8px;min-height:1em}
+.num{font:700 15px Barlow,sans-serif;background:var(--gold);color:#1b1500;border-radius:8px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+</style>
+<main>
+
+  <!-- Écran 1 : choix usine / poste -->
+  <section id="vSetup">
+    <div class="card">
+      <h2>Démarrer un poste</h2>
+      <p class="hint">Le choix de l'usine et du poste reste figé jusqu'à la clôture du poste.</p>
+      <label for="fDate">Date du poste</label>
+      <input type="date" id="fDate">
+      <label>Usine</label>
+      <div class="chips" id="cUsine"></div>
+      <label>Poste</label>
+      <div class="chips p3" id="cPoste"></div>
+      <label for="fOp">Opérateur</label>
+      <input id="fOp" placeholder="Nom et prénom" autocomplete="name">
+      <div class="err" id="eSetup"></div>
+      <button class="prim" id="bStart">Démarrer le poste</button>
+    </div>
+  </section>
+
+  <!-- Écran 2 : saisie des arrêts -->
+  <section id="vShift" class="hidden">
+    <div class="card" id="formCard">
+      <h2 id="fTitle">Arrêt <span class="num" id="fNum">1</span></h2>
+      <p class="hint" id="fHint">Chaque arrêt enregistré s'ajoute à l'historique du poste.</p>
+      <div class="row2">
+        <div><label for="fDeb">Heure début</label><input type="time" id="fDeb"></div>
+        <div><label for="fFin">Heure fin</label><input type="time" id="fFin"></div>
+      </div>
+      <div class="dur"><b id="dVal">—</b><span id="dTxt">Durée calculée automatiquement</span></div>
+      <label for="fCause">Cause principale</label>
+      <textarea id="fCause" placeholder="Ex. bourrage trémie, colmatage grille…" list="lCause"></textarea>
+      <label for="fTrav">Travaux en parallèle</label>
+      <textarea id="fTrav" placeholder="Travaux réalisés pendant l'arrêt (facultatif)"></textarea>
+      <div class="err" id="eForm"></div>
+      <button class="prim" id="bSave">Enregistrer l'arrêt</button>
+      <button class="ghost hidden" id="bCancel" style="width:100%;margin-top:10px">Annuler la modification</button>
+    </div>
+  </section>
+
+  <style>
+  .sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+  .sum div{background:var(--pet);color:#fff;border-radius:16px;padding:14px 16px}
+  .sum b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif}
+  .sum small{opacity:.8;font-size:14px}
+  .sum div+div b{color:var(--gold)}
+  .list h3{font-size:22px;margin:6px 2px 12px}
+  .it{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;padding:14px 14px 10px;margin-bottom:12px}
+  .it .h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .it .h strong{font:700 20px "Barlow Condensed",sans-serif}
+  .it .t{font-weight:600}
+  .it .d{margin-left:auto;background:light-dark(#f7f1dc,#2a2510);color:var(--goldk);font-weight:700;border-radius:8px;padding:2px 10px}
+  .it p{margin:8px 0 0;font-size:15px;overflow-wrap:anywhere}
+  .it p em{font-style:normal;color:var(--mute);font-size:13px;display:block}
+  .acts{display:flex;gap:8px;margin-top:10px;justify-content:flex-end}
+  .acts button{min-height:44px;padding:0 14px;font-size:15px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+  .acts .del.arm{background:var(--red);color:#fff;border-color:var(--red)}
+  .empty{text-align:center;color:var(--mute);padding:26px 10px;border:1.5px dashed var(--line);border-radius:14px}
+  .close{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);z-index:4}
+  .close button{width:100%;max-width:608px;display:flex;margin:auto;align-items:center;justify-content:center;gap:10px;min-height:56px;font-size:18px}
+  </style>
+  <section id="vList" class="hidden list">
+    <div class="sum"><div><b id="sN">0</b><small>arrêts saisis</small></div><div><b id="sT">0 min</b><small>durée totale</small></div></div>
+    <h3>Historique du poste</h3>
+    <div id="items"></div>
+  </section>
+
+  <style>
+  .msg{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:46vh;overflow:auto;overflow-wrap:anywhere}
+  .wa{background:var(--wa);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:12px;font-weight:700;font-size:18px;text-decoration:none;margin-top:16px}
+  .btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+  .ok{color:var(--wa);font-weight:600;font-size:14px;min-height:1.3em;margin-top:8px;text-align:center}
+  .ph{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:12px}
+  .ph div{flex:1}
+  .ph strong{display:block;font:700 19px "Barlow Condensed",sans-serif}
+  .ph small{color:var(--mute)}
+  .ph button{min-height:44px;font-size:15px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+  </style>
+
+  <!-- Écran 3 : clôture et envoi -->
+  <section id="vClose" class="hidden">
+    <div class="card">
+      <h2>Récapitulatif du poste</h2>
+      <p class="hint" id="closeHint">Vérifiez le texte, puis envoyez-le dans le groupe WhatsApp.</p>
+      <div class="msg" id="msg"></div>
+      <a class="wa" id="waLink" href="#" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>Envoyer sur WhatsApp</a>
+      <div class="btns">
+        <button class="ghost" id="bCopy">Copier le texte</button>
+        <button class="ghost" id="bBack">Retour à la saisie</button>
+      </div>
+      <div class="ok" id="okCopy"></div>
+      <button class="prim gold" id="bEnd">Terminer et commencer un nouveau poste</button>
+    </div>
+  </section>
+
+  <!-- Historique des postes clôturés -->
+  <section id="vHist" class="hidden">
+    <div class="card">
+      <h2>Postes clôturés</h2>
+      <p class="hint">Les 60 derniers postes restent sur ce téléphone. Touchez « Revoir » pour renvoyer un récapitulatif.</p>
+      <div id="hList"></div>
+      <button class="ghost" id="bHistBack" style="width:100%;margin-top:8px">Retour</button>
+    </div>
+  </section>
+
+  <!-- Réglages -->
+  <section id="vSet" class="hidden">
+    <div class="card">
+      <h2>Réglages</h2>
+      <p class="hint">Une usine par ligne. Modifiable uniquement quand aucun poste n'est en cours.</p>
+      <label for="fUsines">Usines</label>
+      <textarea id="fUsines" style="min-height:140px"></textarea>
+      <label for="fPostes">Postes (un par ligne)</label>
+      <textarea id="fPostes" style="min-height:110px"></textarea>
+      <div class="err" id="eSet"></div>
+      <button class="prim" id="bSetSave">Enregistrer les réglages</button>
+      <button class="ghost" id="bSetBack" style="width:100%;margin-top:10px">Retour</button>
+    </div>
+  </section>
+</main>
+
+<div class="close hidden" id="closeBar"><button class="gold" id="bClose"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12l5 5L20 6"/></svg>Clôturer le poste et envoyer</button></div>
+<datalist id="lCause"></datalist>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const KEY = 'arretsConcassage.v1';
+const DEF = {usines:['Usine 2','Nouvelle usine','Usine 3','Ore Sorter'], postes:['Poste 1','Poste 2','Poste 3']};
+let S = {usines:DEF.usines.slice(), postes:DEF.postes.slice(), op:'', shift:null, history:[], causes:[]};
+let view = 'setup', editId = null, pick = {usine:null, poste:null};
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today = () => { const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+const frDate = iso => { const [y,m,d] = (iso||'').split('-'); return d ? d+'/'+m+'/'+y : ''; };
+const mins = t => { const [h,m] = t.split(':').map(Number); return h*60+m; };
+const dur = (a,b) => { if(!a||!b) return null; let d = mins(b)-mins(a); if(d<0) d += 1440; return d; };
+const fmt = m => m==null ? '—' : m<60 ? m+' min' : Math.floor(m/60)+' h '+String(m%60).padStart(2,'0');
+const total = () => (S.shift?.arrets||[]).reduce((s,a)=>s+a.duree,0);
+
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
+  window.claude?.hot?.snapshot?.(()=>({S, view, pick}));
+}
+function load(d){
+  let x = d?.S;
+  if(!x){ try{ x = JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){} }
+  if(x) S = Object.assign(S, x);
+  if(d?.pick) pick = d.pick;
+  view = S.shift ? (d?.view==='close' ? 'close' : 'shift') : 'setup';
+}
+
+function show(v){
+  view = v;
+  const shift = v==='shift';
+  $('vSetup').classList.toggle('hidden', v!=='setup');
+  $('vShift').classList.toggle('hidden', !shift);
+  $('vList').classList.toggle('hidden', !shift);
+  $('closeBar').classList.toggle('hidden', !shift);
+  $('vClose').classList.toggle('hidden', v!=='close');
+  $('vHist').classList.toggle('hidden', v!=='hist');
+  $('vSet').classList.toggle('hidden', v!=='set');
+  renderLock();
+  if(v==='setup') renderSetup();
+  if(shift) renderShift();
+  if(v==='close') renderClose();
+  if(v==='hist') renderHist();
+  if(v==='set'){ $('fUsines').value = S.usines.join('\n'); $('fPostes').value = S.postes.join('\n'); $('eSet').textContent = S.shift ? 'Un poste est en cours : clôturez-le avant de modifier les réglages.' : ''; }
+  save();
+  scrollTo(0,0);
+}
+
+function renderLock(){
+  const s = S.shift, L = $('lock');
+  L.classList.toggle('hidden', !s);
+  $('sub').textContent = s ? 'Poste en cours — verrouillé' : 'Saisie par poste';
+  if(!s) return;
+  L.innerHTML = '<span class="pill g"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'+esc(s.usine)+'</span>'
+    + '<span class="pill">'+esc(s.poste)+'</span><span class="pill">'+frDate(s.date)+'</span>'
+    + (s.op ? '<span class="pill">'+esc(s.op)+'</span>' : '');
+}
+
+function chips(el, list, key){
+  el.innerHTML = list.map((u,i)=>'<button type="button" class="chip" data-i="'+i+'" aria-pressed="'+(pick[key]===u)+'">'+esc(u)+'</button>').join('');
+  el.onclick = e => { const b = e.target.closest('.chip'); if(!b) return; pick[key] = list[+b.dataset.i]; chips(el, list, key); save(); };
+}
+function renderSetup(){
+  if(!$('fDate').value) $('fDate').value = today();
+  if(!$('fOp').value) $('fOp').value = S.op || '';
+  chips($('cUsine'), S.usines, 'usine');
+  chips($('cPoste'), S.postes, 'poste');
+  $('eSetup').textContent = '';
+}
+
+function renderShift(){
+  const a = S.shift.arrets;
+  $('fNum').textContent = editId ? a.findIndex(x=>x.id===editId)+1 : a.length+1;
+  $('fTitle').firstChild.textContent = editId ? 'Modifier l\u2019arrêt ' : 'Arrêt ';
+  $('bSave').textContent = editId ? 'Enregistrer la modification' : 'Enregistrer l\u2019arrêt';
+  $('bCancel').classList.toggle('hidden', !editId);
+  $('sN').textContent = a.length;
+  $('sT').textContent = fmt(total());
+  $('lCause').innerHTML = S.causes.slice(0,30).map(c=>'<option value="'+esc(c)+'">').join('');
+  $('items').innerHTML = a.length ? a.map((x,i)=>
+    '<article class="it"><div class="h"><strong>Arrêt '+(i+1)+'</strong><span class="t">'+esc(x.debut)+' → '+esc(x.fin)+'</span><span class="d">'+fmt(x.duree)+'</span></div>'
+    + '<p><em>Cause principale</em>'+esc(x.cause)+'</p>'
+    + (x.travaux ? '<p><em>Travaux en parallèle</em>'+esc(x.travaux)+'</p>' : '')
+    + '<div class="acts"><button data-e="'+x.id+'">Modifier</button><button class="del" data-d="'+x.id+'">Supprimer</button></div></article>'
+  ).reverse().join('') : '<div class="empty">Aucun arrêt pour l\u2019instant.<br>Saisissez le premier arrêt ci-dessus.</div>';
+  updDur();
+}
+function updDur(){
+  const d = dur($('fDeb').value, $('fFin').value);
+  $('dVal').textContent = fmt(d);
+  $('dTxt').textContent = d==null ? 'Durée calculée automatiquement' : (mins($('fFin').value) < mins($('fDeb').value) ? 'Passage de minuit pris en compte' : 'Durée de l\u2019arrêt');
+}
+function clearForm(){ ['fDeb','fFin','fCause','fTrav'].forEach(i=>$(i).value=''); $('eForm').textContent=''; editId=null; }
+
+function message(s){
+  const a = s.arrets, L = [];
+  L.push('*RAPPORT ARRÊTS CONCASSAGE*');
+  L.push('Usine : '+s.usine);
+  L.push('Poste : '+s.poste+' — '+frDate(s.date));
+  if(s.op) L.push('Opérateur : '+s.op);
+  L.push('━━━━━━━━━━━━');
+  if(!a.length) L.push('Aucun arrêt sur ce poste.');
+  a.forEach((x,i)=>{
+    L.push('*Arrêt '+(i+1)+'* : '+x.debut+' → '+x.fin+' ('+fmt(x.duree)+')');
+    L.push('• Cause : '+x.cause);
+    L.push('• Travaux en parallèle : '+(x.travaux||'—'));
+    if(i<a.length-1) L.push('');
+  });
+  L.push('━━━━━━━━━━━━');
+  L.push('*Total : '+a.length+' arrêt'+(a.length>1?'s':'')+' — '+fmt(a.reduce((t,x)=>t+x.duree,0))+'*');
+  return L.join('\n');
+}
+let closing = null;
+function renderClose(){
+  const s = closing || S.shift;
+  const m = message(s);
+  $('msg').textContent = m;
+  $('waLink').href = 'https://wa.me/?text='+encodeURIComponent(m);
+  $('okCopy').textContent = '';
+  $('bBack').textContent = closing ? 'Retour à l\u2019historique' : 'Retour à la saisie';
+  $('bEnd').classList.toggle('hidden', !!closing);
+  $('closeHint').textContent = closing ? 'Poste clôturé — vous pouvez renvoyer ce récapitulatif.' : 'Vérifiez le texte, envoyez-le dans le groupe WhatsApp, puis terminez le poste.';
+}
+function renderHist(){
+  $('hList').innerHTML = S.history.length ? S.history.map((s,i)=>
+    '<div class="ph"><div><strong>'+esc(s.usine)+' · '+esc(s.poste)+'</strong><small>'+frDate(s.date)+' — '+s.arrets.length+' arrêt(s), '+fmt(s.arrets.reduce((t,x)=>t+x.duree,0))+'</small></div><button data-h="'+i+'">Revoir</button></div>'
+  ).join('') : '<div class="empty">Aucun poste clôturé.</div>';
+}
+
+// --- Événements ---
+$('bStart').onclick = () => {
+  const date = $('fDate').value, op = $('fOp').value.trim();
+  if(!pick.usine || !pick.poste || !date){ $('eSetup').textContent = 'Choisissez l\u2019usine, le poste et la date.'; return; }
+  S.op = op;
+  S.shift = {usine:pick.usine, poste:pick.poste, date, op, start:Date.now(), arrets:[]};
+  clearForm(); show('shift');
+};
+['fDeb','fFin'].forEach(i => $(i).addEventListener('input', updDur));
+$('bSave').onclick = () => {
+  const debut = $('fDeb').value, fin = $('fFin').value, cause = $('fCause').value.trim(), travaux = $('fTrav').value.trim();
+  const e = !debut||!fin ? 'Indiquez l\u2019heure de début et l\u2019heure de fin.' : debut===fin ? 'L\u2019heure de fin doit être différente de l\u2019heure de début.' : !cause ? 'Indiquez la cause principale.' : '';
+  if(e){ $('eForm').textContent = e; return; }
+  const rec = {debut, fin, duree:dur(debut,fin), cause, travaux, saisi:Date.now()};
+  const a = S.shift.arrets;
+  if(editId){ const k = a.findIndex(x=>x.id===editId); a[k] = Object.assign(a[k], rec); }
+  else a.push(Object.assign({id:Date.now().toString(36)}, rec));
+  S.causes = [cause, ...S.causes.filter(c=>c.toLowerCase()!==cause.toLowerCase())].slice(0,50);
+  clearForm(); renderShift(); save();
+  $('vList').scrollIntoView({behavior:'smooth', block:'start'});
+};
+$('bCancel').onclick = () => { clearForm(); renderShift(); };
+let armed = null;
+$('items').onclick = e => {
+  const ed = e.target.closest('[data-e]'), dl = e.target.closest('[data-d]');
+  if(ed){
+    const x = S.shift.arrets.find(a=>a.id===ed.dataset.e);
+    editId = x.id; $('fDeb').value = x.debut; $('fFin').value = x.fin; $('fCause').value = x.cause; $('fTrav').value = x.travaux;
+    renderShift(); $('formCard').scrollIntoView({behavior:'smooth'});
+  }
+  if(dl){
+    if(armed !== dl.dataset.d){ armed = dl.dataset.d; dl.classList.add('arm'); dl.textContent = 'Confirmer ?'; setTimeout(()=>{ if(armed===dl.dataset.d){ armed=null; renderShift(); } }, 3500); return; }
+    S.shift.arrets = S.shift.arrets.filter(a=>a.id!==armed); armed = null;
+    if(editId && !S.shift.arrets.some(a=>a.id===editId)) clearForm();
+    renderShift(); save();
+  }
+};
+$('bClose').onclick = () => {
+  if($('fDeb').value || $('fCause').value.trim()){ $('eForm').textContent = 'Un arrêt est en cours de saisie : enregistrez-le ou videz les champs avant de clôturer.'; $('formCard').scrollIntoView({behavior:'smooth'}); return; }
+  closing = null; show('close');
+};
+$('bBack').onclick = () => { if(closing){ closing = null; show('hist'); } else show('shift'); };
+$('bCopy').onclick = async () => {
+  const t = $('msg').textContent;
+  try{ await navigator.clipboard.writeText(t); $('okCopy').textContent = 'Texte copié — collez-le dans WhatsApp.'; }
+  catch(e){ const r = document.createRange(); r.selectNodeContents($('msg')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); $('okCopy').textContent = 'Texte sélectionné — utilisez « Copier ».'; }
+};
+let endArm = false;
+$('bEnd').onclick = () => {
+  if(!endArm){ endArm = true; $('bEnd').textContent = 'Confirmer : le poste sera archivé'; setTimeout(()=>{ endArm=false; $('bEnd').textContent='Terminer et commencer un nouveau poste'; }, 4000); return; }
+  endArm = false; $('bEnd').textContent = 'Terminer et commencer un nouveau poste';
+  S.shift.end = Date.now();
+  S.history = [S.shift, ...S.history].slice(0,60);
+  S.shift = null; pick = {usine:null, poste:null}; $('fDate').value = '';
+  show('setup');
+};
+$('bHist').onclick = () => { if(view==='hist'){ show(S.shift?'shift':'setup'); return; } closing = null; show('hist'); };
+$('bHistBack').onclick = () => show(S.shift ? 'shift' : 'setup');
+$('hList').onclick = e => { const b = e.target.closest('[data-h]'); if(!b) return; closing = S.history[+b.dataset.h]; show('close'); };
+$('bSet').onclick = () => show(view==='set' ? (S.shift?'shift':'setup') : 'set');
+$('bSetBack').onclick = () => show(S.shift ? 'shift' : 'setup');
+$('bSetSave').onclick = () => {
+  if(S.shift){ $('eSet').textContent = 'Clôturez le poste en cours avant de modifier les réglages.'; return; }
+  const u = $('fUsines').value.split('\n').map(s=>s.trim()).filter(Boolean), p = $('fPostes').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  if(!u.length || !p.length){ $('eSet').textContent = 'Il faut au moins une usine et un poste.'; return; }
+  S.usines = u; S.postes = p; pick = {usine:null, poste:null}; show('setup');
+};
+
+const start = d => { load(d); show(view); };
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+if(location.protocol==='https:' && 'serviceWorker' in navigator && !window.claude){ try{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){} }
+}
+</script>
+</body>
+</html>
